@@ -30,6 +30,16 @@ I'll send you a preview to check before anything goes live.
 6. Double-click `index.html` to open it in your browser. A red box at the top means a typo: it names the line, and the mistake is usually a missing comma or quote just before it.
 7. Test the booking button: the message should arrive on your phone.
 
+## For a home tutor instead
+
+Use the `home-tutor` folder. Same steps, different edits in `index.html`:
+
+- **Part 1** (top): same as above.
+- **Part 2** (just above `</head>`): `demo: false`, your own number in `whatsapp` for testing, and `subject` set to `'maths'`, `'science'`, `'english'` or `'chinese'`. The page then shows only that subject.
+- **Part 3** (search for "PART 3"): in that subject's entry, change the tutor's name, the headline question, the three "how it works" lines, levels, subjects and rates.
+- Then the plain text marked `EDIT` in the page: their bio, the areas they cover, the times they offer, the FAQ answers and the footer.
+- Ask them for: their name as parents should see it, subject and levels, areas or online, rates, free time slots, a few lines about how they teach, and their WhatsApp number.
+
 ## Show them a preview
 
 - Go to [Cloudflare Drop](https://www.cloudflare.com/drop/) and drag the folder in. No account needed. You get a live link that **lasts one hour**, so send it when they're free to look ("Here's your preview, the link works for the next hour").

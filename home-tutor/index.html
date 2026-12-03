@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ================================================================
+     EDIT FOR EACH TUTOR, PART 1 of 3: what Google and WhatsApp link
+     previews show. For a real tutor, DELETE the "robots" line.
+     ================================================================ -->
 <title>Home tutor page (demo)</title>
 <meta name="description" content="Demo enquiry page for a fictional home tutor in Singapore: Maths, Science, English or Chinese.">
 <meta name="robots" content="noindex">
@@ -126,8 +130,26 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
 }
 @media (max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}}
 </style>
+<script>
+// Catches a typo in the settings and shows where it is, instead of a broken page.
+window.addEventListener('error', function (e) { if (!window.__cfgErr) window.__cfgErr = e.message + ' (line ' + e.lineno + ')'; });
+</script>
+<script>
+/* ================================================================
+   EDIT FOR EACH TUTOR, PART 2 of 3: switches.
+   Then edit that subject's details in PART 3 (search for "PART 3"),
+   and the plain text marked "EDIT" in the page (about, areas, times, FAQ, footer).
+   ================================================================ */
+const TUTOR = {
+  demo: true,        // true = yellow demo banner with the subject switcher. Real tutor: false
+  whatsapp: '',      // the tutor's WhatsApp: 65 then 8 digits, e.g. '6591234567'
+  subject: ''        // real tutor: 'maths', 'science', 'english' or 'chinese' (locks the page to it)
+};
+/* ======================== end of part 2 ======================== */
+</script>
 </head>
 <body>
+<!-- The yellow banner below only shows when demo is true. -->
 <div class="demo"><span>Demo page: <b id="d-tutor">Mr Yeo</b> is a fictional tutor, and every detail is a sample.</span>
   <span class="sw" role="group" aria-label="Show this demo for a subject">See it for:
     <button type="button" data-s="maths">Maths</button><button type="button" data-s="science">Science</button><button type="button" data-s="english">English</button><button type="button" data-s="chinese">Chinese</button>
@@ -187,6 +209,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
   </dl>
 </div></section>
 
+<!-- EDIT: the tutor's own bio, in their words, and real parent messages (with permission) -->
 <section class="band" id="about"><div class="wrap two">
   <div>
     <h2>About <span class="t-name">Mr Yeo</span></h2>
@@ -221,12 +244,14 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
     </fieldset>
     <div class="field"><label class="lbl" for="score">Recent test score <span class="opt">(optional)</span></label>
       <input type="text" id="score" name="score" placeholder="For example 45/100" autocomplete="off"></div>
+    <!-- EDIT: the areas this tutor covers -->
     <div class="field"><label class="lbl" for="area">Where should lessons be?</label>
       <select id="area" name="area">
         <option value="">Choose one</option>
         <option>Clementi</option><option>Jurong East</option><option>Bukit Batok</option><option>Bukit Timah</option>
         <option>Online (Zoom)</option><option>Another area (I'll explain below)</option>
       </select><p class="err" id="e-area"></p></div>
+    <!-- EDIT: the times this tutor offers -->
     <fieldset id="g-time"><legend>Preferred time</legend>
       <div class="chips">
         <label><input type="checkbox" name="time" value="weekday evenings"><span>Weekday evenings</span></label>
@@ -252,6 +277,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
   <p class="privacy">Privacy: this page doesn't store or send your details. They reach <span class="t-name">Mr Yeo</span> only when you send the WhatsApp message, and are used only to reply to your enquiry.</p>
 </div></section>
 
+<!-- EDIT: the tutor's real answers -->
 <section class="band" id="faq"><div class="wrap" style="max-width:820px;margin-inline:auto">
   <h2>Questions parents ask</h2>
   <details><summary>Is there a trial lesson?</summary><p>Yes. The first lesson is charged as normal, and you can stop after it with nothing more to pay.</p></details>
@@ -262,6 +288,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
 </div></section>
 </main>
 
+<!-- EDIT: footer, e.g. © 2027 Tutor name -->
 <footer><div class="wrap">
   <p>This is a demo of a tutor enquiry page. <span class="t-name">Mr Yeo</span>, the rates and every detail are fictional, and this is not a real tutoring service.</p>
 </div></footer>
@@ -271,7 +298,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
 <script>
 {
   // Real page: the tutor's WhatsApp number with country code and no plus sign, for example 65 followed by 8 digits.
-  const WA_NUMBER = '';
+  const CFG = (typeof TUTOR !== 'undefined' && TUTOR) ? TUTOR : {demo: true};
+  const WA_NUMBER = String(CFG.whatsapp || '').replace(/\D/g, '');
   const TICK = 'var(--red)';
   const FIGS = {
     maths: `<svg viewBox="0 0 320 250" role="img" aria-label="A sketched quadratic graph with its minimum point circled in red">
@@ -315,6 +343,10 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
       <path d="M20 180 Q28 186 36 180 T52 180 T68 180 T82 180" fill="none" stroke="var(--red)" stroke-width="2"/>
       <text x="150" y="218" font-size="20" fill="var(--red)">好句！比喻用得好</text></svg>`
   };
+  /* ==============================================================
+     EDIT FOR EACH TUTOR, PART 3 of 3: the tutor's details, per subject.
+     rates: [what, S$ per hour, lessons a month, hours a lesson]
+     ============================================================== */
   const SUBJECTS = {
     maths: {tutor: 'Mr Yeo', label: 'Maths', word: 'maths', meta: 'Home tuition for Sec 3–4 E-Math and A-Math, in the West or online',
       q: 'Your child scores 45 in A-Math tests. Find the surest way to 75 before prelims.',
@@ -337,12 +369,14 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
       levels: ['Sec 1', 'Sec 2', 'Sec 3', 'Sec 4'], levelText: 'Sec 1 to Sec 4', lvShort: 'Sec 1–4', subjects: ['Chinese', 'Higher Chinese'], legend: 'Subject',
       rates: [['Chinese', 55, 4, 1.5], ['Higher Chinese', 60, 4, 1.5], ['Sec 4 exam year', 55, 4, 2]], note: 'For example: oral exam in July, weak in 作文'}
   };
+  /* ======================== end of part 3 ======================== */
   const $ = id => document.getElementById(id);
   const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const money = n => 'S$' + n;
   let cur = SUBJECTS.maths;
 
   function setSubject(key) {
+    if (CFG.subject && SUBJECTS[CFG.subject]) key = CFG.subject;
     if (!SUBJECTS[key]) key = 'maths';
     cur = SUBJECTS[key];
     document.querySelectorAll('.sw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === key)));
@@ -358,7 +392,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
     $('sj-chips').innerHTML = cur.subjects.map(x => `<label><input type="checkbox" name="subj" value="${esc(x)}"><span>${esc(x)}</span></label>`).join('');
     $('sj-legend').textContent = cur.legend;
     $('note').placeholder = cur.note;
-    document.title = `${cur.tutor} ${cur.label} (demo)`;
+    document.title = `${cur.tutor} ${cur.label}` + (CFG.demo === false ? '' : ' (demo)');
     $('out').hidden = true;
     ['e-level', 'e-subj'].forEach(id => { $(id).textContent = ''; });
   }
@@ -369,6 +403,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
   });
   window.addEventListener('hashchange', () => setSubject(location.hash.slice(1)));
   setSubject(location.hash.slice(1));
+  if (CFG.demo === false) document.querySelector('.demo').style.display = 'none';
+  if (window.__cfgErr) document.body.insertAdjacentHTML('afterbegin', '<div role="alert" style="background:#fde2e1;color:#7a1412;border-bottom:2px solid #cf2a27;padding:14px max(5vw,16px);font-size:15px"><b style="display:block">This page has a mistake in its settings.</b>' + esc(window.__cfgErr) + '. Usually a missing comma or quote just before that line. Undo your last change and try again.</div>');
 
   const f = $('f'), out = $('out'), msgEl = $('msg'), wa = $('wa'), copyBtn = $('copy');
   const one = n => (f.querySelector(`input[name="${n}"]:checked`) || {}).value || '';

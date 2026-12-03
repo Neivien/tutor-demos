@@ -9,6 +9,6 @@ Each form builds a WhatsApp message in the parent's browser. Nothing is stored o
 
 To turn the tuition-centre demo into a real centre's page, follow [CLIENT-KIT.md](CLIENT-KIT.md): everything about the centre is in two marked blocks at the top of `tuition-centre/index.html`. Client pages are not kept or published in this repo.
 
-The home-tutor demo still keeps its details in the page itself: set `WA_NUMBER` in its script to the tutor's WhatsApp number (country code, no plus sign), then replace the sample text.
+The home-tutor demo works the same way: switches at the top (demo on/off, WhatsApp number, which subject), the tutor's details in a block marked PART 3, and the remaining text marked EDIT. See CLIENT-KIT.md.
 
 Fonts: Figtree, Caveat and Lexend, under the SIL Open Font License, from Fontsource.
