@@ -37,7 +37,7 @@ Use the `home-tutor` folder. Same steps, different edits in `index.html`:
 - **Part 1** (top): same as above.
 - **Part 2** (just above `</head>`): `demo: false`, your own number in `whatsapp` for testing, and `subject` set to `'maths'`, `'science'`, `'english'` or `'chinese'`. The page then shows only that subject.
 - **Part 3** (search for "PART 3"): in that subject's entry, change the tutor's name, the headline question, the three "how it works" lines, levels, subjects and rates.
-- Then the plain text marked `EDIT` in the page: their bio, the areas they cover, the times they offer, the FAQ answers and the footer.
+- Then every comment marked `EDIT` in the page (search for it): reply time, "At a glance", their bio, rates note, areas, times, FAQ answers and footer.
 - Ask them for: their name as parents should see it, subject and levels, areas or online, rates, free time slots, a few lines about how they teach, and their WhatsApp number.
 
 ## Show them a preview
