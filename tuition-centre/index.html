@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ================================================================
+     EDIT FOR EACH CLIENT, PART 1 of 2: what Google and WhatsApp link
+     previews show. Change the words between the quotes.
+     For a real client, DELETE the "robots" line so Google can list it.
+     ================================================================ -->
 <title>Saga Seed Learning (demo)</title>
 <meta name="description" content="Demo enquiry page for a fictional small-group primary tuition centre in Tampines.">
 <meta name="robots" content="noindex">
@@ -14,6 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Saga Seed Learning Studio: P3–P6 small classes (demo page)">
 <meta property="og:description" content="See this week's classes and book a free trial on WhatsApp.">
+<!-- ======================== end of part 1 ======================== -->
 <style>
 @font-face{font-family:Lexend;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lexend-400.woff2) format('woff2')}
 @font-face{font-family:Lexend;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/lexend-500.woff2) format('woff2')}
@@ -99,6 +105,10 @@ details p{margin:0 0 14px}
 .where p{margin:0 0 10px}
 footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);font-size:14.5px}
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;display:none;z-index:5;box-shadow:0 6px 18px rgba(10,40,25,.3)}
+.cfg-err{background:#fde2e1;color:#7a1412;border-bottom:2px solid #cf2a27;padding:14px max(5vw,16px);font-size:15px}
+.cfg-err b{display:block}
+.logo img{width:34px;height:34px;object-fit:contain;border-radius:8px;background:#fff}
+.logo .mono{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-size:15px;font-weight:700}
 @media (max-width:760px){
  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
  .two{grid-template-columns:minmax(0,1fr)}
@@ -112,21 +122,102 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
  .steps{grid-template-columns:minmax(0,1fr)}
 }
 </style>
+<script>
+// Catches a typo in the settings below and shows where it is, instead of a blank page.
+window.addEventListener('error', function (e) { if (!window.__cfgErr) window.__cfgErr = e.message + ' (line ' + e.lineno + ')'; });
+</script>
+<script>
+/* ================================================================
+   EDIT FOR EACH CLIENT, PART 2 of 2: everything on the page.
+   Rules: keep every "quote" and every comma. Text goes between quotes.
+   After each change, open the page: if a red box appears, it names the
+   line with the mistake (usually a missing comma or quote).
+   ================================================================ */
+const SITE = {
+  demo: true,            // true = shows the yellow "demo" banner. Real client: false
+  name: 'Saga Seed Learning Studio',
+  whatsapp: '',          // booking number: 65 then 8 digits, no + or spaces, e.g. '6591234567'
+  logo: 'seed',          // 'seed' (demo icon), 'initials', or an image file in this folder, e.g. 'logo.png'
+  colours: { main: '#1d5a3b', mainLight: '#2b7350', action: '#cf2a27' },   // their brand colours, if any
+
+  headline: 'Small classes for P3 to P6. Six children, one teacher.',
+  intro: "English, Maths and Science near Tampines MRT. Pick your child's level to see this week's classes, then book a free trial class on WhatsApp.",
+
+  // Timetable. levels: the level buttons, in order. startLevel: the one shown first.
+  levels: ['P3', 'P4', 'P5', 'P6'],
+  startLevel: 'P5',
+  timetableTitle: "This week's classes",
+  timetableNote: 'Sample timetable',   // real client: e.g. 'Updated 5 Jan 2027'
+  // One line per class. day: Mon Tue Wed Thu Fri Sat Sun. seats: places left; 0 = full (bookings join the waitlist).
+  classes: [
+    { level: 'P3', subject: 'English', day: 'Sat', time: '9:00–10:30am', seats: 3 },
+    { level: 'P3', subject: 'Maths', day: 'Sat', time: '11:00am–12:30pm', seats: 2 },
+    { level: 'P3', subject: 'Science', day: 'Wed', time: '4:30–6:00pm', seats: 4 },
+    { level: 'P4', subject: 'Maths', day: 'Wed', time: '4:30–6:00pm', seats: 3 },
+    { level: 'P4', subject: 'English', day: 'Fri', time: '4:30–6:00pm', seats: 1 },
+    { level: 'P4', subject: 'Science', day: 'Sat', time: '2:00–3:30pm', seats: 2 },
+    { level: 'P5', subject: 'Maths', day: 'Tue', time: '5:00–7:00pm', seats: 0 },
+    { level: 'P5', subject: 'English', day: 'Thu', time: '5:00–7:00pm', seats: 2 },
+    { level: 'P5', subject: 'Science', day: 'Sat', time: '2:00–4:00pm', seats: 2 },
+    { level: 'P5', subject: 'Maths', day: 'Sun', time: '10:00am–12:00pm', seats: 3 },
+    { level: 'P6', subject: 'Maths', day: 'Mon', time: '5:00–7:00pm', seats: 1 },
+    { level: 'P6', subject: 'Science', day: 'Wed', time: '6:30–8:30pm', seats: 3 },
+    { level: 'P6', subject: 'English', day: 'Sun', time: '1:00–3:00pm', seats: 2 }
+  ],
+
+  // The four trial steps: [bold title, text]
+  trialTitle: 'How a free trial works',
+  trialSteps: [
+    ['Pick a class', 'Tap "Book a free trial" and send the WhatsApp message.'],
+    ['We confirm', 'We reply within one working day with the date.'],
+    ['Your child joins', 'One full class, free, with the usual teacher.'],
+    ['You hear back', 'A short note on how it went. Then you decide.']
+  ],
+
+  // Fees. rows: [what, price]. Leave rows empty, rows: [], to show only the note (e.g. 'Ask us on WhatsApp for fees.')
+  fees: {
+    column: 'Per subject, per month',
+    rows: [
+      ['P3 and P4 (4 × 1.5 h)', 'S$200'],
+      ['P5 and P6 (4 × 2 h)', 'S$240']
+    ],
+    note: 'Sample fees. Worksheets included; S$30 one-off registration; paid monthly by PayNow.'
+  },
+
+  // Where they are. mapLink: their Google Maps link, or '' for none.
+  where: {
+    lines: [
+      'A five-minute walk from Tampines MRT. Parents can wait in the lounge.',
+      'Classes are capped at six, so every child is asked to show their working, every lesson.'
+    ],
+    mapLink: '',
+    note: 'Sample location and details.'   // real client: '' (nothing shown)
+  },
+
+  faq: [
+    ['How big are the classes?', 'Six children at most, with one teacher.'],
+    ['What if my child misses a class?', 'Join another class for the same level that week, if it has a seat.'],
+    ['Is the trial really free?', 'Yes. One full class, no payment and no sign-up needed first.'],
+    ['How do we pay?', 'By PayNow at the start of each month.']
+  ],
+
+  footer: 'This is a demo of a tuition-centre enquiry page. Saga Seed Learning Studio, its classes and its fees are fictional, and this is not a real centre.',
+  demoBanner: 'Demo page. Saga Seed Learning Studio is a fictional centre; classes, fees and details are samples.'
+};
+/* ======================== end of part 2 ======================== */
+</script>
 </head>
 <body>
-<div class="demo">Demo page. Saga Seed Learning Studio is a fictional centre; classes, fees and details are samples.</div>
+<div class="demo" id="demo-banner" hidden></div>
 
 <header class="top">
   <div class="wrap">
     <div class="bar">
-      <a class="logo" href="#top" aria-label="Saga Seed Learning Studio, home">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 35 C8 27 5 19 8 12 C11 6 18 6 20 12 C22 6 29 6 32 12 C35 19 32 27 20 35Z" fill="var(--red)"/><path d="M13 13 C14 11 16 10.5 17.5 11.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/></svg>
-        Saga Seed Learning Studio
-      </a>
-      <nav><a href="#trial" class="hide-s">Free trial</a><a href="#fees">Fees</a><a href="#book">Book</a></nav>
+      <a class="logo" href="#top" id="logo"></a>
+      <nav><a href="#trial" class="hide-s">Free trial</a><a href="#fees" id="nav-fees">Fees</a><a href="#book">Book</a></nav>
     </div>
-    <h1 id="top">Small classes for P3 to P6. Six children, one teacher.</h1>
-    <p class="lead">English, Maths and Science near Tampines MRT. Pick your child's level to see this week's classes, then book a free trial class on WhatsApp.</p>
+    <h1 id="top"></h1>
+    <p class="lead" id="intro"></p>
     <div class="levels" role="group" aria-label="Choose your child's level" id="levels"></div>
   </div>
 </header>
@@ -134,38 +225,27 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
 <main>
 <div class="wrap">
   <section class="tt" aria-labelledby="tt-title">
-    <div class="tt-head"><h2 id="tt-title">This week's classes</h2><p>Sample timetable</p></div>
+    <div class="tt-head"><h2 id="tt-title"></h2><p id="tt-note"></p></div>
     <ul class="cls" id="cls"></ul>
   </section>
 </div>
 
 <section class="band" id="trial"><div class="wrap">
-  <h2 class="sec">How a free trial works</h2>
-  <ol class="steps">
-    <li><b>Pick a class</b>Tap "Book a free trial" and send the WhatsApp message.</li>
-    <li><b>We confirm</b>We reply within one working day with the date.</li>
-    <li><b>Your child joins</b>One full class, free, with the usual teacher.</li>
-    <li><b>You hear back</b>A short note on how it went. Then you decide.</li>
-  </ol>
+  <h2 class="sec" id="trial-title"></h2>
+  <ol class="steps" id="steps"></ol>
 </div></section>
 
 <section class="band" id="fees" style="padding-top:0"><div class="wrap two">
-  <div>
+  <div id="fees-box">
     <h2 class="sec">Fees</h2>
-    <table>
-      <thead><tr><th>Level</th><th class="n">Per subject, per month</th></tr></thead>
-      <tbody>
-        <tr><td>P3 and P4 (4 × 1.5 h)</td><td class="n">S$200</td></tr>
-        <tr><td>P5 and P6 (4 × 2 h)</td><td class="n">S$240</td></tr>
-      </tbody>
+    <table id="fees-table">
+      <thead><tr><th>Level</th><th class="n" id="fees-col"></th></tr></thead>
+      <tbody id="fees-rows"></tbody>
     </table>
-    <p class="sample">Sample fees. Worksheets included; S$30 one-off registration; paid monthly by PayNow.</p>
+    <p class="sample" id="fees-note"></p>
   </div>
-  <div class="where">
+  <div class="where" id="where">
     <h2 class="sec">Where we are</h2>
-    <p>A five-minute walk from Tampines MRT. Parents can wait in the lounge.</p>
-    <p>Classes are capped at six, so every child is asked to show their working, every lesson.</p>
-    <p class="sample">Sample location and details.</p>
   </div>
 </div></section>
 
@@ -197,128 +277,159 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
 
 <section class="band"><div class="wrap" style="max-width:820px;margin-inline:auto">
   <h2 class="sec">Questions parents ask</h2>
-  <details><summary>How big are the classes?</summary><p>Six children at most, with one teacher.</p></details>
-  <details><summary>What if my child misses a class?</summary><p>Join another class for the same level that week, if it has a seat.</p></details>
-  <details><summary>Is the trial really free?</summary><p>Yes. One full class, no payment and no sign-up needed first.</p></details>
-  <details><summary>How do we pay?</summary><p>By PayNow at the start of each month.</p></details>
+  <div id="faq"></div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <p>This is a demo of a tuition-centre enquiry page. Saga Seed Learning Studio, its classes and its fees are fictional, and this is not a real centre.</p>
+  <p id="footer-text"></p>
 </div></footer>
 
 <a class="btn sticky" id="sticky" href="#book">Book a free trial</a>
 
 <script>
 {
-  const CENTRE = 'Saga Seed Learning Studio';
-  // Real page: the centre's WhatsApp number with country code and no plus sign, for example 65 followed by 8 digits.
-  const WA_NUMBER = '';
-  // Sample timetable. seats: places left this week; 0 means full (bookings join the waitlist).
-  const CLASSES = [
-    {lvl:'P3', subj:'English', day:'Sat', time:'9:00–10:30am', seats:3},
-    {lvl:'P3', subj:'Maths', day:'Sat', time:'11:00am–12:30pm', seats:2},
-    {lvl:'P3', subj:'Science', day:'Wed', time:'4:30–6:00pm', seats:4},
-    {lvl:'P4', subj:'Maths', day:'Wed', time:'4:30–6:00pm', seats:3},
-    {lvl:'P4', subj:'English', day:'Fri', time:'4:30–6:00pm', seats:1},
-    {lvl:'P4', subj:'Science', day:'Sat', time:'2:00–3:30pm', seats:2},
-    {lvl:'P5', subj:'Maths', day:'Tue', time:'5:00–7:00pm', seats:0},
-    {lvl:'P5', subj:'English', day:'Thu', time:'5:00–7:00pm', seats:2},
-    {lvl:'P5', subj:'Science', day:'Sat', time:'2:00–4:00pm', seats:2},
-    {lvl:'P5', subj:'Maths', day:'Sun', time:'10:00am–12:00pm', seats:3},
-    {lvl:'P6', subj:'Maths', day:'Mon', time:'5:00–7:00pm', seats:1},
-    {lvl:'P6', subj:'Science', day:'Wed', time:'6:30–8:30pm', seats:3},
-    {lvl:'P6', subj:'English', day:'Sun', time:'1:00–3:00pm', seats:2}
-  ];
-  const DAYS = {Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'};
-  const LEVELS = ['P3','P4','P5','P6'];
-  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const label = c => `${c.subj}, ${DAYS[c.day]} ${c.time}${c.seats ? '' : ' (waitlist)'}`;
-  const levelsEl = document.getElementById('levels'), clsEl = document.getElementById('cls');
-  const f = document.getElementById('f'), lvlSel = document.getElementById('lvl'), clSel = document.getElementById('cl');
-  let current = 'P5';
+  const $ = id => document.getElementById(id);
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const S = (typeof SITE !== 'undefined' && SITE) ? SITE : null;
 
-  levelsEl.innerHTML = LEVELS.map(l => `<button type="button" data-l="${l}" aria-pressed="${l === current}">${l}</button>`).join('');
-  lvlSel.innerHTML += LEVELS.map(l => `<option>${l}</option>`).join('');
+  if (window.__cfgErr || !S) {
+    document.body.insertAdjacentHTML('afterbegin', '<div class="cfg-err" role="alert"><b>This page has a mistake in its settings.</b>' +
+      esc(window.__cfgErr || 'The settings block is missing.') + '. Usually a missing comma or quote just before that line. Undo your last change and try again.</div>');
+  } else {
+    const DAYS = {Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'};
+    const CLASSES = (S.classes || []).map(c => ({lvl: c.level, subj: c.subject, day: c.day, time: c.time, seats: +c.seats || 0}));
+    const LEVELS = S.levels && S.levels.length ? S.levels : [...new Set(CLASSES.map(c => c.lvl))];
+    const WA = String(S.whatsapp || '').replace(/\D/g, '');
 
-  function renderTable() {
-    clsEl.innerHTML = CLASSES.map((c, i) => c.lvl !== current ? '' : `
-      <li>
-        <div class="when">${esc(c.day)}<small>${esc(c.time)}</small></div>
-        <div class="what"><b>${esc(c.lvl)} ${esc(c.subj)}</b>
-          <span class="seats${c.seats ? '' : ' full'}">${c.seats ? `${c.seats} ${c.seats === 1 ? 'seat' : 'seats'} left` : 'Full this term'}</span></div>
-        <div class="act"><button class="btn${c.seats ? '' : ' ghost'}" type="button" data-i="${i}">${c.seats ? 'Book a free trial' : 'Join the waitlist'}</button></div>
-      </li>`).join('');
-  }
-  function fillClasses(l, pick) {
-    clSel.innerHTML = l ? '<option value="">Choose a class</option>' + CLASSES.map((c, i) => c.lvl !== l ? '' : `<option value="${i}">${esc(label(c))}</option>`).join('')
-                        : '<option value="">Choose a level first</option>';
-    if (pick !== undefined) clSel.value = String(pick);
-  }
-  function setLevel(l) {
-    current = l;
-    levelsEl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
-    renderTable();
-  }
-  levelsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLevel(b.dataset.l); });
-  clsEl.addEventListener('click', e => {
-    const b = e.target.closest('button[data-i]'); if (!b) return;
-    const c = CLASSES[+b.dataset.i];
-    lvlSel.value = c.lvl; fillClasses(c.lvl, b.dataset.i);
-    document.getElementById('book').scrollIntoView({block: 'start'});
-    setTimeout(() => document.getElementById('name').focus({preventScroll: true}), 350);
-  });
-  lvlSel.addEventListener('change', () => { fillClasses(lvlSel.value); if (lvlSel.value) setLevel(lvlSel.value); });
-  setLevel(current);
+    // Colours (light theme; dark theme keeps its own darker shades)
+    if (S.colours) {
+      const k = S.colours, st = document.createElement('style');
+      st.textContent = ':root{' + (k.main ? '--green:' + k.main + ';' : '') + (k.mainLight ? '--green2:' + k.mainLight + ';' : '') + (k.action ? '--red:' + k.action + ';' : '') + '}';
+      document.head.appendChild(st);
+    }
+    // Demo banner
+    if (S.demo) { $('demo-banner').textContent = S.demoBanner || 'Demo page.'; $('demo-banner').hidden = false; }
+    // Logo
+    const initials = String(S.name || '').split(/\s+/).filter(w => /^[A-Za-z0-9]/.test(w)).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+    const mark = S.logo === 'seed'
+      ? '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 35 C8 27 5 19 8 12 C11 6 18 6 20 12 C22 6 29 6 32 12 C35 19 32 27 20 35Z" fill="var(--red)"/><path d="M13 13 C14 11 16 10.5 17.5 11.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/></svg>'
+      : (S.logo && S.logo !== 'initials') ? '<img src="' + esc(S.logo) + '" alt="">' : '<span class="mono" aria-hidden="true">' + esc(initials) + '</span>';
+    $('logo').innerHTML = mark + '\n        ' + esc(S.name);
+    $('logo').setAttribute('aria-label', (S.name || '') + ', home');
+    // Hero
+    $('top').textContent = S.headline || '';
+    $('intro').textContent = S.intro || '';
+    // Timetable heading
+    $('tt-title').textContent = S.timetableTitle || "This week's classes";
+    $('tt-note').textContent = S.timetableNote || '';
+    // Trial steps
+    $('trial-title').textContent = S.trialTitle || 'How a free trial works';
+    $('steps').innerHTML = (S.trialSteps || []).map(s => '<li><b>' + esc(s[0]) + '</b>' + esc(s[1]) + '</li>').join('');
+    // Fees
+    const fees = S.fees || {};
+    if (fees.rows && fees.rows.length) {
+      $('fees-col').textContent = fees.column || '';
+      $('fees-rows').innerHTML = fees.rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td class="n">' + esc(r[1]) + '</td></tr>').join('');
+    } else { $('fees-table').hidden = true; }
+    if (fees.note) $('fees-note').textContent = fees.note; else $('fees-note').hidden = true;
+    // Where
+    const w = S.where || {};
+    $('where').insertAdjacentHTML('beforeend', (w.lines || []).map(l => '<p>' + esc(l) + '</p>').join('') +
+      (w.mapLink ? '<p><a href="' + esc(w.mapLink) + '" target="_blank" rel="noopener">Open in Google Maps</a></p>' : '') +
+      (w.note ? '<p class="sample">' + esc(w.note) + '</p>' : ''));
+    // FAQ
+    $('faq').innerHTML = (S.faq || []).map(q => '<details><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>').join('');
+    // Footer
+    $('footer-text').textContent = S.footer || '';
 
-  const out = document.getElementById('out'), msgEl = document.getElementById('msg'), wa = document.getElementById('wa'), copyBtn = document.getElementById('copy');
-  const setErr = (id, t) => { document.getElementById(id).textContent = t; };
-  if (WA_NUMBER) document.getElementById('demo-note').hidden = true;
+    // ---- Timetable and booking (no need to edit below) ----
+    const label = c => `${c.subj}, ${DAYS[c.day] || c.day} ${c.time}${c.seats ? '' : ' (waitlist)'}`;
+    const levelsEl = $('levels'), clsEl = $('cls');
+    const f = $('f'), lvlSel = $('lvl'), clSel = $('cl');
+    let current = LEVELS.includes(S.startLevel) ? S.startLevel : LEVELS[0];
 
-  f.addEventListener('submit', e => {
-    e.preventDefault();
-    const l = lvlSel.value, ci = clSel.value, name = document.getElementById('name').value.trim(), note = document.getElementById('note').value.trim();
-    setErr('e-lvl', l ? '' : 'Choose your child\'s level.');
-    setErr('e-cl', ci !== '' ? '' : 'Choose a class.');
-    setErr('e-name', name ? '' : 'Add your name so the centre knows who is asking.');
-    const bad = f.querySelector('.err:not(:empty)');
-    if (bad) { bad.closest('.field').scrollIntoView({block: 'center'}); return; }
-    const c = CLASSES[+ci];
-    const msg = [
-      `Hi ${CENTRE}, I'd like ${c.seats ? 'to book a free trial class' : 'to join the waitlist'}.`,
-      `Level: ${c.lvl}`,
-      `Class: ${c.subj}, ${DAYS[c.day]} ${c.time}`,
-      note ? `Note: ${note}` : '',
-      `From: ${name}`
-    ].filter(Boolean).join('\n');
-    msgEl.textContent = msg;
-    wa.href = 'https://wa.me/' + (WA_NUMBER || '') + '?text=' + encodeURIComponent(msg);
-    copyBtn.textContent = 'Copy message';
-    out.hidden = false;
-    out.focus({preventScroll: true});
-    out.scrollIntoView({block: 'start'});
-  });
+    levelsEl.innerHTML = LEVELS.map(l => `<button type="button" data-l="${esc(l)}" aria-pressed="${l === current}">${esc(l)}</button>`).join('');
+    lvlSel.innerHTML += LEVELS.map(l => `<option>${esc(l)}</option>`).join('');
 
-  copyBtn.addEventListener('click', () => {
-    const done = () => { copyBtn.textContent = 'Copied'; };
-    const fail = () => {
-      const r = document.createRange(); r.selectNodeContents(msgEl);
-      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-      copyBtn.textContent = 'Text selected: copy it';
-    };
-    try { navigator.clipboard.writeText(msgEl.textContent).then(done, fail); } catch (err) { fail(); }
-  });
+    function renderTable() {
+      clsEl.innerHTML = CLASSES.map((c, i) => c.lvl !== current ? '' : `
+        <li>
+          <div class="when">${esc(c.day)}<small>${esc(c.time)}</small></div>
+          <div class="what"><b>${esc(c.lvl)} ${esc(c.subj)}</b>
+            <span class="seats${c.seats ? '' : ' full'}">${c.seats ? `${c.seats} ${c.seats === 1 ? 'seat' : 'seats'} left` : 'Full this term'}</span></div>
+          <div class="act"><button class="btn${c.seats ? '' : ' ghost'}" type="button" data-i="${i}">${c.seats ? 'Book a free trial' : 'Join the waitlist'}</button></div>
+        </li>`).join('');
+    }
+    function fillClasses(l, pick) {
+      clSel.innerHTML = l ? '<option value="">Choose a class</option>' + CLASSES.map((c, i) => c.lvl !== l ? '' : `<option value="${i}">${esc(label(c))}</option>`).join('')
+                          : '<option value="">Choose a level first</option>';
+      if (pick !== undefined) clSel.value = String(pick);
+    }
+    function setLevel(l) {
+      current = l;
+      levelsEl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+      renderTable();
+    }
+    levelsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLevel(b.dataset.l); });
+    clsEl.addEventListener('click', e => {
+      const b = e.target.closest('button[data-i]'); if (!b) return;
+      const c = CLASSES[+b.dataset.i];
+      lvlSel.value = c.lvl; fillClasses(c.lvl, b.dataset.i);
+      $('book').scrollIntoView({block: 'start'});
+      setTimeout(() => $('name').focus({preventScroll: true}), 350);
+    });
+    lvlSel.addEventListener('change', () => { fillClasses(lvlSel.value); if (lvlSel.value) setLevel(lvlSel.value); });
+    setLevel(current);
 
-  const sticky = document.getElementById('sticky');
-  if ('IntersectionObserver' in window) {
-    const seen = new Set();
-    const io = new IntersectionObserver(es => {
-      es.forEach(en => en.isIntersecting ? seen.add(en.target) : seen.delete(en.target));
-      sticky.classList.toggle('off', seen.size > 0);
-    }, {threshold: 0.05});
-    io.observe(document.getElementById('book'));
-    io.observe(document.querySelector('.tt'));
+    const out = $('out'), msgEl = $('msg'), wa = $('wa'), copyBtn = $('copy');
+    const setErr = (id, t) => { $(id).textContent = t; };
+    if (WA) $('demo-note').hidden = true;
+
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const l = lvlSel.value, ci = clSel.value, name = $('name').value.trim(), note = $('note').value.trim();
+      setErr('e-lvl', l ? '' : 'Choose your child\'s level.');
+      setErr('e-cl', ci !== '' ? '' : 'Choose a class.');
+      setErr('e-name', name ? '' : 'Add your name so the centre knows who is asking.');
+      const bad = f.querySelector('.err:not(:empty)');
+      if (bad) { bad.closest('.field').scrollIntoView({block: 'center'}); return; }
+      const c = CLASSES[+ci];
+      const msg = [
+        `Hi ${S.name}, I'd like ${c.seats ? 'to book a free trial class' : 'to join the waitlist'}.`,
+        `Level: ${c.lvl}`,
+        `Class: ${c.subj}, ${DAYS[c.day] || c.day} ${c.time}`,
+        note ? `Note: ${note}` : '',
+        `From: ${name}`
+      ].filter(Boolean).join('\n');
+      msgEl.textContent = msg;
+      wa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+      copyBtn.textContent = 'Copy message';
+      out.hidden = false;
+      out.focus({preventScroll: true});
+      out.scrollIntoView({block: 'start'});
+    });
+
+    copyBtn.addEventListener('click', () => {
+      const done = () => { copyBtn.textContent = 'Copied'; };
+      const fail = () => {
+        const r = document.createRange(); r.selectNodeContents(msgEl);
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        copyBtn.textContent = 'Text selected: copy it';
+      };
+      try { navigator.clipboard.writeText(msgEl.textContent).then(done, fail); } catch (err) { fail(); }
+    });
+
+    const sticky = $('sticky');
+    if ('IntersectionObserver' in window) {
+      const seen = new Set();
+      const io = new IntersectionObserver(es => {
+        es.forEach(en => en.isIntersecting ? seen.add(en.target) : seen.delete(en.target));
+        sticky.classList.toggle('off', seen.size > 0);
+      }, {threshold: 0.05});
+      io.observe($('book'));
+      io.observe(document.querySelector('.tt'));
+    }
   }
 }
 </script>
