@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutor page demos</title>
+<meta name="description" content="Two demo enquiry pages for tutors in Singapore: a home tutor and a small tuition centre. Both are fictional.">
+<meta name="robots" content="noindex">
+<style>
+/*
+VOICE: plain and brief; this page only points to the two demos.
+IDEA: a contents page.
+PICTURE: none; the two demos are the pictures.
+COLOUR and TYPE: white, ink, one blue for links; system sans.
+LAYOUT: title, one line, two rows.
+*/
+:root{--bg:#fff;--ink:#17202e;--muted:#566176;--line:#d8dfeb;--blue:#1f45c4}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1626;--ink:#e8edf8;--muted:#a8b2c8;--line:#26324c;--blue:#9eb5ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,16px)}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 12px}
+p{color:var(--muted);margin:0 0 28px}
+a.row{display:block;padding:20px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+a.row:last-of-type{border-bottom:1px solid var(--line)}
+a.row b{display:block;font-size:20px;color:var(--blue)}
+a.row:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Enquiry pages for tutors: two demos</h1>
+  <p>Both tutors below are made up. Each page shows how parents can see the key facts and send a ready-made WhatsApp enquiry in about a minute.</p>
+  <a class="row" href="maths-tutor/"><b>Home tutor: Sec 3–4 Maths</b>One tutor, one-to-one lessons, rates and an enquiry form.</a>
+  <a class="row" href="tuition-centre/"><b>Tuition centre: P3–P6 small classes</b>A live weekly timetable where parents book a free trial class.</a>
+</main>
+</body>
+</html>
