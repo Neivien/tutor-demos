@@ -143,7 +143,14 @@ window.addEventListener('error', function (e) { if (!window.__cfgErr) window.__c
 const TUTOR = {
   demo: true,        // true = yellow demo banner with the subject switcher. Real tutor: false
   whatsapp: '',      // the tutor's WhatsApp: 65 then 8 digits, e.g. '6591234567'
-  subject: ''        // real tutor: 'maths', 'science', 'english' or 'chinese' (locks the page to it)
+  subject: '',       // real tutor: 'maths', 'science', 'english' or 'chinese' (locks the page to it)
+
+  // Which sections show. Set any to false to hide it (and its menu link).
+  show: { glance: true, about: true, parents: true, rates: true, faq: true },
+
+  // Optional extras. Leave [] to show nothing. True things only, with permission.
+  achievements: [],  // e.g. ['MOE-trained, 12 years teaching', '2025: 9 of 11 students improved by two grades']
+  photos: []         // image files in this folder, e.g. [['lesson.jpg', 'A lesson at home'], ['notes.jpg', 'My own notes']]
 };
 /* ======================== end of part 2 ======================== */
 </script>
@@ -199,7 +206,7 @@ const TUTOR = {
 </section>
 
 <!-- EDIT: lesson length, areas, online, next year's free slots -->
-<section class="band"><div class="wrap">
+<section class="band" id="glance"><div class="wrap">
   <h2>At a glance</h2>
   <dl class="facts">
     <div><dt>Levels</dt><dd id="f-lv">Sec 3 and Sec 4</dd></div>
@@ -407,6 +414,30 @@ const TUTOR = {
   window.addEventListener('hashchange', () => setSubject(location.hash.slice(1)));
   setSubject(location.hash.slice(1));
   if (CFG.demo === false) document.querySelector('.demo').style.display = 'none';
+
+  // Optional sections (see PART 2: show, achievements, photos)
+  const SHOW = Object.assign({glance: true, about: true, parents: true, rates: true, faq: true}, CFG.show || {});
+  const hideAll = sel => document.querySelectorAll(sel).forEach(el => { el.style.display = 'none'; });
+  if (!SHOW.glance) hideAll('#glance');
+  if (!SHOW.about) hideAll('#about, a[href="#about"]');
+  if (!SHOW.parents) hideAll('#about .slot');
+  if (!SHOW.rates) hideAll('#rates, a[href="#rates"]');
+  if (!SHOW.faq) hideAll('#faq, a[href="#faq"]');
+  const extras = [];
+  if (Array.isArray(CFG.achievements) && CFG.achievements.length) {
+    extras.push('<section class="band" id="achievements"><div class="wrap"><h2>Achievements</h2><ul class="ach">' +
+      CFG.achievements.map(a => '<li>' + esc(a) + '</li>').join('') + '</ul></div></section>');
+  }
+  if (Array.isArray(CFG.photos) && CFG.photos.length) {
+    extras.push('<section class="band" id="photos"><div class="wrap"><h2>Photos</h2><div class="phs">' +
+      CFG.photos.map(ph => '<figure><img src="' + esc(ph[0]) + '" alt="' + esc(ph[1] || '') + '" loading="lazy">' + (ph[1] ? '<figcaption>' + esc(ph[1]) + '</figcaption>' : '') + '</figure>').join('') + '</div></div></section>');
+  }
+  if (extras.length) {
+    const st = document.createElement('style');
+    st.textContent = '.ach{margin:0;padding-left:1.2em;max-width:65ch}.ach li{margin:.4em 0}.phs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}.phs figure{margin:0}.phs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}.phs figcaption{font-size:14px;margin-top:6px;opacity:.8}';
+    document.head.appendChild(st);
+    document.getElementById('about').insertAdjacentHTML('afterend', extras.join(''));
+  }
   if (window.__cfgErr) document.body.insertAdjacentHTML('afterbegin', '<div role="alert" style="background:#fde2e1;color:#7a1412;border-bottom:2px solid #cf2a27;padding:14px max(5vw,16px);font-size:15px"><b style="display:block">This page has a mistake in its settings.</b>' + esc(window.__cfgErr) + '. Usually a missing comma or quote just before that line. Undo your last change and try again.</div>');
 
   const f = $('f'), out = $('out'), msgEl = $('msg'), wa = $('wa'), copyBtn = $('copy');
